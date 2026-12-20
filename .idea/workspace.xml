@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AgentSessionsTreeProjectOrder">{}</component>
+  <component name="AirWorkflowSchedules">{}</component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart">
+    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Add Speech to text dependency and Android Mic Permission">
+      <change afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/SpeechService.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -14,7 +16,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="107" />
+    <option name="cachedIndexableFilesCount" value="108" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -64,61 +66,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.2508073047333625" />
-      <entry key="MS500" value="2.298099304417196" />
-      <entry key="S2" value="2.793693037403997" />
-      <entry key="S5" value="3.0017765210612803" />
-      <entry key="S10" value="4.275763638702359" />
-      <entry key="S30" value="11.65494881121312" />
-      <entry key="S60" value="18.57021998582168" />
-      <entry key="M2" value="28.496280192521944" />
-      <entry key="M5" value="59.05136520065102" />
-      <entry key="M10" value="109.72847566807002" />
-      <entry key="M15" value="150.24527663092493" />
-      <entry key="M30" value="248.7328399046744" />
-      <entry key="H1" value="425.0898168312636" />
-      <entry key="H2" value="698.2849223114151" />
-      <entry key="H4" value="1047.4600077139833" />
-      <entry key="D1" value="2294.0905756376114" />
-      <entry key="W1" value="5363.767903038959" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0003026630128695" />
+      <entry key="S2" value="1.1325632994193893" />
+      <entry key="S5" value="1.5128100991774693" />
+      <entry key="S10" value="2.128204884973378" />
+      <entry key="S30" value="5.729882883107777" />
+      <entry key="S60" value="12.358015858678758" />
+      <entry key="M2" value="22.93023158003674" />
+      <entry key="M5" value="41.38266230244868" />
+      <entry key="M10" value="55.53830213399282" />
+      <entry key="M15" value="63.288916580223194" />
+      <entry key="M30" value="77.26407658793089" />
+      <entry key="H1" value="91.62500555363142" />
+      <entry key="H2" value="103.23421822972512" />
+      <entry key="H4" value="111.43100044474598" />
+      <entry key="D1" value="173.1121391170783" />
+      <entry key="W1" value="3200.7181709279903" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="4.250789776568743E-115" />
-      <entry key="S2" value="2.5533932720948484E-29" />
-      <entry key="S5" value="3.672433022736831E-12" />
-      <entry key="S10" value="2.1254186576016588E-6" />
-      <entry key="S30" value="0.024622452714882784" />
-      <entry key="S60" value="0.30255962469262687" />
-      <entry key="M2" value="1.1168050812780892" />
-      <entry key="M5" value="2.9738146069375464" />
-      <entry key="M10" value="4.9699506360405925" />
-      <entry key="M15" value="6.2907916663039805" />
-      <entry key="M30" value="9.056040945776633" />
-      <entry key="H1" value="13.58063936900145" />
-      <entry key="H2" value="22.464886814926885" />
-      <entry key="H4" value="40.70641142440335" />
-      <entry key="D1" value="266.16490078955115" />
-      <entry key="W1" value="1351.688860616181" />
+      <entry key="MS100" value="2.649495301356873E-143" />
+      <entry key="MS500" value="3.0523380518539706E-29" />
+      <entry key="S2" value="7.461642136485186E-8" />
+      <entry key="S5" value="0.0015601013522994242" />
+      <entry key="S10" value="0.04986854776585264" />
+      <entry key="S30" value="0.5666639592189003" />
+      <entry key="S60" value="1.0927990378570318" />
+      <entry key="M2" value="1.7781569537454838" />
+      <entry key="M5" value="3.3547041750246147" />
+      <entry key="M10" value="5.247699256188617" />
+      <entry key="M15" value="8.06865592902171" />
+      <entry key="M30" value="19.937016997898294" />
+      <entry key="H1" value="38.131154806308196" />
+      <entry key="H2" value="54.73354673659272" />
+      <entry key="H4" value="67.02687659919745" />
+      <entry key="D1" value="124.39313812627552" />
+      <entry key="W1" value="1061.4153676309943" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9730420671716604" />
-      <entry key="MS500" value="2.122383351717743" />
-      <entry key="S2" value="2.730846983057755" />
-      <entry key="S5" value="2.9745120419449695" />
-      <entry key="S10" value="4.260735559394755" />
-      <entry key="S30" value="11.670685959574719" />
-      <entry key="S60" value="18.85741563723214" />
-      <entry key="M2" value="29.589274480188944" />
-      <entry key="M5" value="61.998163696624964" />
-      <entry key="M10" value="114.67296366376335" />
-      <entry key="M15" value="156.51305796496382" />
-      <entry key="M30" value="257.7696470059662" />
-      <entry key="H1" value="438.6528182380512" />
-      <entry key="H2" value="720.7333433630663" />
-      <entry key="H4" value="1088.1513266776753" />
-      <entry key="D1" value="2560.2423404780893" />
-      <entry key="W1" value="6715.4487272469205" />
+      <entry key="MS100" value="0.7269862586601552" />
+      <entry key="MS500" value="0.9383769983523428" />
+      <entry key="S2" value="1.0962091291012592" />
+      <entry key="S5" value="1.4621687953720393" />
+      <entry key="S10" value="2.090706686198371" />
+      <entry key="S30" value="6.170336250167805" />
+      <entry key="S60" value="13.335132339743849" />
+      <entry key="M2" value="24.603000836558923" />
+      <entry key="M5" value="44.65917243168158" />
+      <entry key="M10" value="60.73286297621315" />
+      <entry key="M15" value="71.31343097799353" />
+      <entry key="M30" value="97.16373479989753" />
+      <entry key="H1" value="129.7263004150664" />
+      <entry key="H2" value="157.94778777735283" />
+      <entry key="H4" value="178.4459867614422" />
+      <entry key="D1" value="297.5014797028442" />
+      <entry key="W1" value="4262.127707658037" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -134,7 +136,10 @@
   &quot;keyToString&quot;: {
     &quot;Application.Backend.executor&quot;: &quot;Run&quot;,
     &quot;Flutter.main.dart.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.SecurityManagerTest.executor&quot;: &quot;Debug&quot;,
+    &quot;JUnit.DatabaseManagerTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.JournalEntryTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.JwtUtilTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.SecurityManagerTest.executor&quot;: &quot;Run&quot;,
     &quot;JUnit.SecurityManagerTest.testEncryptReturnsNonNullValue.executor&quot;: &quot;Debug&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
@@ -153,7 +158,7 @@
     &quot;io.flutter.reload.alreadyRun&quot;: &quot;true&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/nanaf/Desktop/Ryder/Portfolio/That-Shy-Life--Journaling-App/pom.xml&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/nanaf/Desktop/Ryder/Portfolio/That-Shy-Life--Journaling-App&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -182,7 +187,7 @@
       <recent name="com.thatshylife" />
     </key>
   </component>
-  <component name="RunManager" selected="Flutter.main.dart">
+  <component name="RunManager" selected="JUnit.DatabaseManagerTest">
     <configuration name="Backend" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="com.thatshylife.Main" />
       <module name="journal-app" />
@@ -193,6 +198,51 @@
     <configuration name="main.dart" type="FlutterRunConfigurationType" factoryName="Flutter" temporary="true" nameIsGenerated="true">
       <option name="filePath" value="$PROJECT_DIR$/that_shy_life_ui/lib/main.dart" />
       <method v="2" />
+    </configuration>
+    <configuration name="DatabaseManagerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="journal-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.thatshylife.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.thatshylife" />
+      <option name="MAIN_CLASS_NAME" value="com.thatshylife.DatabaseManagerTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="JournalEntryTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="journal-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.thatshylife.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.thatshylife" />
+      <option name="MAIN_CLASS_NAME" value="com.thatshylife.JournalEntryTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="JwtUtilTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="journal-app" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.thatshylife.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.thatshylife" />
+      <option name="MAIN_CLASS_NAME" value="com.thatshylife.JwtUtilTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
     </configuration>
     <configuration name="SecurityManagerTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="journal-app" />
@@ -209,50 +259,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="SecurityManagerTest.testEncryptReturnsNonNullValue" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="journal-app" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.thatshylife.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.thatshylife" />
-      <option name="MAIN_CLASS_NAME" value="com.thatshylife.SecurityManagerTest" />
-      <option name="METHOD_NAME" value="testEncryptReturnsNonNullValue" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="Main" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" temporary="true" nameIsGenerated="true">
-      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UnknownPolicyInFreeMode" />
-      <module name="journal-app" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.thatshylife.Main" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.thatshylife.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Flutter.main.dart" />
+        <item itemvalue="JUnit.DatabaseManagerTest" />
+        <item itemvalue="JUnit.JournalEntryTest" />
+        <item itemvalue="JUnit.JwtUtilTest" />
         <item itemvalue="JUnit.SecurityManagerTest" />
-        <item itemvalue="JUnit.SecurityManagerTest.testEncryptReturnsNonNullValue" />
-        <item itemvalue="Spring Boot.Main" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.25134.95" />
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.25134.95" />
+        <option value="bundled-jdk-30f59d01ecdd-c43a25bc677f-intellij.indexing.shared.core-IU-263.9005.84" />
       </set>
     </attachedChunks>
   </component>
@@ -292,102 +311,6 @@
       <workItem from="1785197425365" duration="4338000" />
       <workItem from="1785299674480" duration="1492000" />
       <workItem from="1785388479762" duration="15000" />
-    </task>
-    <task id="LOCAL-00076" summary="Fixing blank screen caused by unhandled Social battery null or empty">
-      <option name="closed" value="true" />
-      <created>1782618745002</created>
-      <option name="number" value="00076" />
-      <option name="presentableId" value="LOCAL-00076" />
-      <option name="project" value="LOCAL" />
-      <updated>1782618745002</updated>
-    </task>
-    <task id="LOCAL-00077" summary="Fixing blank screen caused by unhandled Social battery null or empty">
-      <option name="closed" value="true" />
-      <created>1782620061171</created>
-      <option name="number" value="00077" />
-      <option name="presentableId" value="LOCAL-00077" />
-      <option name="project" value="LOCAL" />
-      <updated>1782620061171</updated>
-    </task>
-    <task id="LOCAL-00078" summary="Fixing blank screen caused by unhandled Social battery null or empty">
-      <option name="closed" value="true" />
-      <created>1782620721218</created>
-      <option name="number" value="00078" />
-      <option name="presentableId" value="LOCAL-00078" />
-      <option name="project" value="LOCAL" />
-      <updated>1782620721220</updated>
-    </task>
-    <task id="LOCAL-00079" summary="Fixing blank screen caused by unhandled Social battery null or empty">
-      <option name="closed" value="true" />
-      <created>1782623551724</created>
-      <option name="number" value="00079" />
-      <option name="presentableId" value="LOCAL-00079" />
-      <option name="project" value="LOCAL" />
-      <updated>1782623551725</updated>
-    </task>
-    <task id="LOCAL-00080" summary="Created LandingScreen.dartcreen">
-      <option name="closed" value="true" />
-      <created>1782796129063</created>
-      <option name="number" value="00080" />
-      <option name="presentableId" value="LOCAL-00080" />
-      <option name="project" value="LOCAL" />
-      <updated>1782796129065</updated>
-    </task>
-    <task id="LOCAL-00081" summary="Created LandingScreen.dart&#10;Created OnboardingScreen.dart">
-      <option name="closed" value="true" />
-      <created>1782812244525</created>
-      <option name="number" value="00081" />
-      <option name="presentableId" value="LOCAL-00081" />
-      <option name="project" value="LOCAL" />
-      <updated>1782812244526</updated>
-    </task>
-    <task id="LOCAL-00082" summary="Placed Landing page as first page that appears and modified OnboardingScreen.dart Padding">
-      <option name="closed" value="true" />
-      <created>1782813482212</created>
-      <option name="number" value="00082" />
-      <option name="presentableId" value="LOCAL-00082" />
-      <option name="project" value="LOCAL" />
-      <updated>1782813482212</updated>
-    </task>
-    <task id="LOCAL-00083" summary="Fixing Landing page">
-      <option name="closed" value="true" />
-      <created>1782846943657</created>
-      <option name="number" value="00083" />
-      <option name="presentableId" value="LOCAL-00083" />
-      <option name="project" value="LOCAL" />
-      <updated>1782846943657</updated>
-    </task>
-    <task id="LOCAL-00084" summary="Fixing Landing page">
-      <option name="closed" value="true" />
-      <created>1782987743210</created>
-      <option name="number" value="00084" />
-      <option name="presentableId" value="LOCAL-00084" />
-      <option name="project" value="LOCAL" />
-      <updated>1782987743212</updated>
-    </task>
-    <task id="LOCAL-00085" summary="Implemented Tests for Security Manager class">
-      <option name="closed" value="true" />
-      <created>1783290569888</created>
-      <option name="number" value="00085" />
-      <option name="presentableId" value="LOCAL-00085" />
-      <option name="project" value="LOCAL" />
-      <updated>1783290569891</updated>
-    </task>
-    <task id="LOCAL-00086" summary="Startung DatabaseManagerTest">
-      <option name="closed" value="true" />
-      <created>1783570546226</created>
-      <option name="number" value="00086" />
-      <option name="presentableId" value="LOCAL-00086" />
-      <option name="project" value="LOCAL" />
-      <updated>1783570546229</updated>
-    </task>
-    <task id="LOCAL-00087" summary="Solving redundant login issue">
-      <option name="closed" value="true" />
-      <created>1783677465437</created>
-      <option name="number" value="00087" />
-      <option name="presentableId" value="LOCAL-00087" />
-      <option name="project" value="LOCAL" />
-      <updated>1783677465440</updated>
     </task>
     <task id="LOCAL-00088" summary="Fixing the LandingScreen.dart">
       <option name="closed" value="true" />
@@ -685,19 +608,109 @@
       <option name="project" value="LOCAL" />
       <updated>1786247924304</updated>
     </task>
-    <option name="localTasksCounter" value="125" />
+    <task id="LOCAL-00125" summary="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart">
+      <option name="closed" value="true" />
+      <created>1786254271570</created>
+      <option name="number" value="00125" />
+      <option name="presentableId" value="LOCAL-00125" />
+      <option name="project" value="LOCAL" />
+      <updated>1786254271571</updated>
+    </task>
+    <task id="LOCAL-00126" summary="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart">
+      <option name="closed" value="true" />
+      <created>1786255230373</created>
+      <option name="number" value="00126" />
+      <option name="presentableId" value="LOCAL-00126" />
+      <option name="project" value="LOCAL" />
+      <updated>1786255230373</updated>
+    </task>
+    <task id="LOCAL-00127" summary="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart">
+      <option name="closed" value="true" />
+      <created>1786336946979</created>
+      <option name="number" value="00127" />
+      <option name="presentableId" value="LOCAL-00127" />
+      <option name="project" value="LOCAL" />
+      <updated>1786336946981</updated>
+    </task>
+    <task id="LOCAL-00128" summary="Implementing JwUtilTest.java">
+      <option name="closed" value="true" />
+      <created>1786430965383</created>
+      <option name="number" value="00128" />
+      <option name="presentableId" value="LOCAL-00128" />
+      <option name="project" value="LOCAL" />
+      <updated>1786430965384</updated>
+    </task>
+    <task id="LOCAL-00129" summary="Finished JwUtilTest.java">
+      <option name="closed" value="true" />
+      <created>1786514129708</created>
+      <option name="number" value="00129" />
+      <option name="presentableId" value="LOCAL-00129" />
+      <option name="project" value="LOCAL" />
+      <updated>1786514129709</updated>
+    </task>
+    <task id="LOCAL-00130" summary="Implemented SecurityManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1786596454149</created>
+      <option name="number" value="00130" />
+      <option name="presentableId" value="LOCAL-00130" />
+      <option name="project" value="LOCAL" />
+      <updated>1786596454151</updated>
+    </task>
+    <task id="LOCAL-00131" summary="Implemented JournalEntryTest.java">
+      <option name="closed" value="true" />
+      <created>1786684929454</created>
+      <option name="number" value="00131" />
+      <option name="presentableId" value="LOCAL-00131" />
+      <option name="project" value="LOCAL" />
+      <updated>1786684929456</updated>
+    </task>
+    <task id="LOCAL-00132" summary="Implementing DatabaseManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1787196989653</created>
+      <option name="number" value="00132" />
+      <option name="presentableId" value="LOCAL-00132" />
+      <option name="project" value="LOCAL" />
+      <updated>1787196989654</updated>
+    </task>
+    <task id="LOCAL-00133" summary="Implementing DatabaseManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1787284519920</created>
+      <option name="number" value="00133" />
+      <option name="presentableId" value="LOCAL-00133" />
+      <option name="project" value="LOCAL" />
+      <updated>1787284519920</updated>
+    </task>
+    <task id="LOCAL-00134" summary="Implementing DatabaseManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1787365787692</created>
+      <option name="number" value="00134" />
+      <option name="presentableId" value="LOCAL-00134" />
+      <option name="project" value="LOCAL" />
+      <updated>1787365787693</updated>
+    </task>
+    <task id="LOCAL-00135" summary="Implementing DatabaseManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1787542990514</created>
+      <option name="number" value="00135" />
+      <option name="presentableId" value="LOCAL-00135" />
+      <option name="project" value="LOCAL" />
+      <updated>1787542990514</updated>
+    </task>
+    <task id="LOCAL-00136" summary="Implementing DatabaseManagerTest.java">
+      <option name="closed" value="true" />
+      <created>1787625159836</created>
+      <option name="number" value="00136" />
+      <option name="presentableId" value="LOCAL-00136" />
+      <option name="project" value="LOCAL" />
+      <updated>1787625159836</updated>
+    </task>
+    <option name="localTasksCounter" value="137" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Solving redundant login issue" />
-    <MESSAGE value="Fixing the LandingScreen.dart" />
-    <MESSAGE value="Solving Persistent Login Issue" />
-    <MESSAGE value="Making build good for dev branch" />
-    <MESSAGE value="Added Notification feature and created SettingsScreen.dart" />
-    <MESSAGE value="Implemented SettingsScreen.dart&#10;Changed some display in JournalFeedScreen.dart" />
     <MESSAGE value="Solving Notification Bug" />
     <MESSAGE value="Fixed Notification bug&#10;Added a Dark mode theme" />
     <MESSAGE value="Fixed App name on phone" />
@@ -717,33 +730,13 @@
     <MESSAGE value="Added documentation to NotificationService.dart" />
     <MESSAGE value="Added documentation to OnboardingScreen.dart, RegisterScreen.dart" />
     <MESSAGE value="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Test/com/thatshylife/SecurityManagerTest.java</url>
-          <line>20</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Test/com/thatshylife/SecurityManagerTest.java</url>
-          <line>19</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Test/com/thatshylife/SecurityManagerTest.java</url>
-          <line>18</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/Test/com/thatshylife/SecurityManagerTest.java</url>
-          <line>12</line>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <MESSAGE value="Implementing JwUtilTest.java" />
+    <MESSAGE value="Finished JwUtilTest.java" />
+    <MESSAGE value="Implemented SecurityManagerTest.java" />
+    <MESSAGE value="Implemented JournalEntryTest.java" />
+    <MESSAGE value="Implementing DatabaseManagerTest.java" />
+    <MESSAGE value="Add Speech to text dependency and Android Mic Permission" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add Speech to text dependency and Android Mic Permission" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

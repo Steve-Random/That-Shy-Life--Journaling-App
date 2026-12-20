@@ -5,10 +5,10 @@
       <sourceFolder url="file://$MODULE_DIR$/Test" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/src" isTestSource="false" />
       <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/.dart_tool" />
-      <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/.pub" />
-      <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/build" />
       <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/.idea" />
+      <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/.pub" />
       <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/android/.gradle" />
+      <excludeFolder url="file://$MODULE_DIR$/that_shy_life_ui/build" />
     </content>
   </component>
 </module>
