@@ -4,6 +4,7 @@ import 'package:that_shy_life_ui/app_theme.dart';
 
 import 'JournalService.dart';
 import 'LoginScreen.dart';
+import 'SpeechService.dart';
 
 //For New Entries/New Reflections
 /// Screen for composing a new journal entry with a title, free-text
@@ -19,6 +20,10 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
   int _socialBattery = 50;
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _contentController = TextEditingController();
+  final SpeechService _speechService = SpeechService();
+  bool _isListening = false;
+  String _dictationPrefix = "";
+  String _dictationSuffix = "";
 
   //Color helper
   Color _socialBatteryColor() {
@@ -26,6 +31,87 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
     if (_socialBattery >= 35) return const Color(0xFFD4A96A);
     return const Color(0xFFB08090);
   }
+
+  @override
+ void initState() {
+    super.initState();
+    _speechService.onStatus = _handleSpeechStatus;
+    _speechService.onError = _handleSpeechError;
+  }
+
+  void _showSnack(String message){
+    ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+    );
+  }
+  void _handleSpeechStatus(String status){
+    if (mounted) return;
+    if(status == 'notListening' || status == 'done'){
+      setState(() => _isListening = false);
+    }
+  }
+
+  void _handleSpeechError(String message){
+    if (mounted) return;
+      setState(() => _isListening = false);
+
+      const quietErrors = {'error_no_match', 'error_speech_timeout'};
+      if (!quietErrors.contains(message)){
+        _showSnack('Voice typing hit a problem ($message). You can keep typing.');
+    }
+  }
+
+  void _handleDictationResult(String words, bool isFinal){
+    if (words.isEmpty) return;
+    final caret = _dictationPrefix.length + words.length;
+    _contentController.value = TextEditingValue(
+      text: '$_dictationPrefix$words$_dictationSuffix',
+      selection: TextSelection.collapsed(offset: caret),
+    );
+
+    if( isFinal && mounted) setState(() => _isListening = false);
+  }
+
+  Future<void> _toggleDictation() async{
+    if(_isListening){
+      await _speechService.stop();
+      if (mounted) setState(() => _isListening = false);
+      return;
+    }
+
+    /* Initializing on first tap so the mic permission prompts when the user
+    asks for voice and not when the screen opens*/
+    final ready = await _speechService.initialize();
+    if (mounted) return;
+    if(!ready){
+      _showSnack("Voice typing isn't available here. Check the microphone permission",);
+      return;
+    }
+
+    /* We remember what is before and after the cursor. If the field has never been
+    focused the selection is invalid so dictate at the end. */
+    final text = _contentController.text;
+    final selection = _contentController.selection;
+    final cursor = selection.isValid? selection.start : text.length;
+    final before = text.substring(0, cursor);
+    final after = text.substring(cursor);
+
+    _dictationPrefix = (before.isNotEmpty && !before.endsWith("") && !before.endsWith("\n"))?
+        '$before' : before;
+    _dictationSuffix =  (after.isNotEmpty && !after.startsWith("") && !after.startsWith("\n"))?
+    '$after' : before;
+
+    setState(() => _isListening = true);
+    try {
+      await
+    _speechService.startListening(onResult: _handleDictationResult);
+    } catch (_){
+      if(mounted){
+        setState(() => _isListening = false);
+        _showSnack("Could not start voice typing. You can keep typing.");
+}
+      }
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +286,26 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
                   ),
                 ),
               ),
+
+              const SizedBox(height: 8),
+
+              Row(
+                mainAxisAlignment:
+                MainAxisAlignment.end,
+                children: [
+                  if(_isListening) Text(
+                    "Listening...",
+                    style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
+                  ),
+
+                  const SizedBox(width: 8),
+                  IconButton.filled(
+                      onPressed: _toggleDictation,
+                      tooltip: _isListening? 'Stop dictation':'Dictate',
+                      icon: Icon( _isListening ? Icons.stop_rounded:Icons.mic_rounded,),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
@@ -209,6 +315,7 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
 
   @override
   void dispose() {
+    _speechService.cancel();
     _titleController.dispose();
     _contentController.dispose();
     super.dispose();

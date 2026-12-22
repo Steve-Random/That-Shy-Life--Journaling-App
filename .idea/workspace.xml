@@ -6,9 +6,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Add Speech to text dependency and Android Mic Permission">
-      <change afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/SpeechService.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Adding the mic button">
+      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,61 +65,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0003026630128695" />
-      <entry key="S2" value="1.1325632994193893" />
-      <entry key="S5" value="1.5128100991774693" />
-      <entry key="S10" value="2.128204884973378" />
-      <entry key="S30" value="5.729882883107777" />
-      <entry key="S60" value="12.358015858678758" />
-      <entry key="M2" value="22.93023158003674" />
-      <entry key="M5" value="41.38266230244868" />
-      <entry key="M10" value="55.53830213399282" />
-      <entry key="M15" value="63.288916580223194" />
-      <entry key="M30" value="77.26407658793089" />
-      <entry key="H1" value="91.62500555363142" />
-      <entry key="H2" value="103.23421822972512" />
-      <entry key="H4" value="111.43100044474598" />
-      <entry key="D1" value="173.1121391170783" />
-      <entry key="W1" value="3200.7181709279903" />
+      <entry key="MS100" value="1.4508160877133742" />
+      <entry key="MS500" value="2.8982579273758136" />
+      <entry key="S2" value="4.798408984691793" />
+      <entry key="S5" value="8.924294801872682" />
+      <entry key="S10" value="14.697703320703518" />
+      <entry key="S30" value="25.784411346244944" />
+      <entry key="S60" value="31.342424460231143" />
+      <entry key="M2" value="35.835442580786385" />
+      <entry key="M5" value="41.510972461922385" />
+      <entry key="M10" value="48.582202785505594" />
+      <entry key="M15" value="57.30210152511927" />
+      <entry key="M30" value="104.1528368243921" />
+      <entry key="H1" value="221.45073849592578" />
+      <entry key="H2" value="379.56243422913434" />
+      <entry key="H4" value="517.5892319448322" />
+      <entry key="D1" value="733.1761353454268" />
+      <entry key="W1" value="3763.51686007705" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.649495301356873E-143" />
-      <entry key="MS500" value="3.0523380518539706E-29" />
-      <entry key="S2" value="7.461642136485186E-8" />
-      <entry key="S5" value="0.0015601013522994242" />
-      <entry key="S10" value="0.04986854776585264" />
-      <entry key="S30" value="0.5666639592189003" />
-      <entry key="S60" value="1.0927990378570318" />
-      <entry key="M2" value="1.7781569537454838" />
-      <entry key="M5" value="3.3547041750246147" />
-      <entry key="M10" value="5.247699256188617" />
-      <entry key="M15" value="8.06865592902171" />
-      <entry key="M30" value="19.937016997898294" />
-      <entry key="H1" value="38.131154806308196" />
-      <entry key="H2" value="54.73354673659272" />
-      <entry key="H4" value="67.02687659919745" />
-      <entry key="D1" value="124.39313812627552" />
-      <entry key="W1" value="1061.4153676309943" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.871691294704337E-160" />
+      <entry key="S5" value="2.569416483246439E-64" />
+      <entry key="S10" value="2.2746143631700906E-32" />
+      <entry key="S30" value="5.450851656722178E-11" />
+      <entry key="S60" value="1.7511629992872972E-5" />
+      <entry key="M2" value="0.01465097108484581" />
+      <entry key="M5" value="1.0844698278767417" />
+      <entry key="M10" value="5.006935358049128" />
+      <entry key="M15" value="9.389597246247117" />
+      <entry key="M30" value="25.434435664323605" />
+      <entry key="H1" value="59.40846019049597" />
+      <entry key="H2" value="107.01474765894889" />
+      <entry key="H4" value="152.52780224937385" />
+      <entry key="D1" value="253.47246129174454" />
+      <entry key="W1" value="1193.5839535794817" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.7269862586601552" />
-      <entry key="MS500" value="0.9383769983523428" />
-      <entry key="S2" value="1.0962091291012592" />
-      <entry key="S5" value="1.4621687953720393" />
-      <entry key="S10" value="2.090706686198371" />
-      <entry key="S30" value="6.170336250167805" />
-      <entry key="S60" value="13.335132339743849" />
-      <entry key="M2" value="24.603000836558923" />
-      <entry key="M5" value="44.65917243168158" />
-      <entry key="M10" value="60.73286297621315" />
-      <entry key="M15" value="71.31343097799353" />
-      <entry key="M30" value="97.16373479989753" />
-      <entry key="H1" value="129.7263004150664" />
-      <entry key="H2" value="157.94778777735283" />
-      <entry key="H4" value="178.4459867614422" />
-      <entry key="D1" value="297.5014797028442" />
-      <entry key="W1" value="4262.127707658037" />
+      <entry key="MS100" value="1.359265453702813" />
+      <entry key="MS500" value="2.8599807946201614" />
+      <entry key="S2" value="4.780467636413198" />
+      <entry key="S5" value="8.906945273776426" />
+      <entry key="S10" value="14.676895850580932" />
+      <entry key="S30" value="25.766571135371215" />
+      <entry key="S60" value="31.33054132146186" />
+      <entry key="M2" value="35.84245867918829" />
+      <entry key="M5" value="42.575917317821244" />
+      <entry key="M10" value="53.55172238952527" />
+      <entry key="M15" value="66.64735591319844" />
+      <entry key="M30" value="129.53065316696234" />
+      <entry key="H1" value="280.79490311698305" />
+      <entry key="H2" value="486.5210221185689" />
+      <entry key="H4" value="670.0780568285307" />
+      <entry key="D1" value="986.6384421718014" />
+      <entry key="W1" value="4957.094058981468" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -711,9 +710,6 @@
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Solving Notification Bug" />
-    <MESSAGE value="Fixed Notification bug&#10;Added a Dark mode theme" />
-    <MESSAGE value="Fixed App name on phone" />
     <MESSAGE value="Adding documentation to JournalEntry.java" />
     <MESSAGE value="Adding documentation to DatabaseManager.java" />
     <MESSAGE value="Added documentation to JournalController.java" />
@@ -736,7 +732,10 @@
     <MESSAGE value="Implemented JournalEntryTest.java" />
     <MESSAGE value="Implementing DatabaseManagerTest.java" />
     <MESSAGE value="Add Speech to text dependency and Android Mic Permission" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add Speech to text dependency and Android Mic Permission" />
+    <MESSAGE value="Starting implementation of SpeechService.dart" />
+    <MESSAGE value="Finishing implementation of SpeechService.dart" />
+    <MESSAGE value="Adding the mic button" />
+    <option name="LAST_COMMIT_MESSAGE" value="Adding the mic button" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
