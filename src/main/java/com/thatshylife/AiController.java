@@ -21,10 +21,10 @@ import java.util.Map;
 @CrossOrigin(origins = {
         "http://localhost:8080",
         "http://localhost:60148",
-        "http://that-shy-life-journaling-app.onrender.com",
-        "http://that-shy-life-web.onrender.com",
-        "http://that-shy-life-journaling-app-staging.onrender.com",
-        "http://that-shy-life-web-staging.onrender.com",
+        "https://that-shy-life-journaling-app.onrender.com",
+        "https://that-shy-life-web.onrender.com",
+        "https://that-shy-life-journaling-app-staging.onrender.com",
+        "https://that-shy-life-web-staging.onrender.com",
 })
 public class AiController {
     private static final int MIN_ENTRY_CHARS = 20;
