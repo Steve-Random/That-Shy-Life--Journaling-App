@@ -4,6 +4,7 @@ import 'NotificationService.dart';
 import 'OnboardingScreen.dart';
 import 'app_theme.dart';
 import 'app_widgets.dart';
+import 'AiSettings.dart';
 ///
 /// Settings screen with three sections: notification reminders (set/change/
 /// cancel the daily check-in via [NotificationService] with eminder time
@@ -21,11 +22,13 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   TimeOfDay? _reminderTime;
+  bool _aiEnabled = false;
 
   @override
   void initState() {
     super.initState();
     _loadSavedReminderTime();
+    _loadAiSetting();
   }
 
   /// Restores the previously saved reminder time (if any) so the UI
@@ -37,6 +40,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _reminderTime = saved;
       });
     }
+  }
+
+  /// Reads the saved AI opt-in so the switch shows its real state.
+  Future<void> _loadAiSetting() async{
+    final enabled = await AiSettings.isEnabled();
+    if (mounted){
+      setState(() {
+        _aiEnabled = enabled;
+      });
+    }
+  }
+
+  Future<void> _setAiEnabled(bool value) async {
+    setState(() {
+      _aiEnabled = value;
+    });
+    await AiSettings.setEnabled(value);
   }
 
   /// Opens a time picker (defaulting to 8:00 PM if no reminder is set yet),
@@ -193,6 +213,58 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
+
+              const SizedBox(height: 24),
+
+              AppWidgets.screenTitle(
+                  title: 'AI helpers',
+                  subtitle: 'Optional suggestions, like the ideas for your entries',
+              ),
+
+              const SizedBox(height: 16),
+
+              AppWidgets.card(
+                  child: Row(
+                    children: [
+                      Icon(Icons.auto_awesome_outlined, color: AppTheme.primary),
+
+                      const SizedBox(width: 12),
+
+                      Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Title Suggestions',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  color: AppTheme.textDark,
+                                ),
+                              ),
+
+                              const SizedBox(height: 4),
+
+                              Text(
+                                "When on, the text of an entry is sent to "
+                                    "CLoudflare's AI service to suggest titles. "
+                                    "We don't save it, and Cloudflare assures not "
+                                    "to keep it or train on it.",
+                                style: TextStyle(
+                                  color: AppTheme.textMuted,
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                      ),
+                      Switch(
+                          value: _aiEnabled,
+                          activeThumbColor: AppTheme.primary,
+                          onChanged: _setAiEnabled,
+                      ),
+                    ],
+                  ),
+              ),
 
               const SizedBox(height: 16),
 

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:that_shy_life_ui/JournalEntry.dart';
+import 'package:that_shy_life_ui/JournalFeedScreen.dart';
 import 'package:that_shy_life_ui/app_theme.dart';
 
 import 'JournalService.dart';
 import 'LoginScreen.dart';
 import 'SpeechService.dart';
+import 'AiSettings.dart';
 
 //For New Entries/New Reflections
 /// Screen for composing a new journal entry with a title, free-text
@@ -24,6 +26,9 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
   bool _isListening = false;
   String _dictationPrefix = "";
   String _dictationSuffix = "";
+  bool _aiEnabled = false;
+  bool _loadingTitles = false;
+  List<String> _titleSuggestions = [];
 
   //Color helper
   Color _socialBatteryColor() {
@@ -37,6 +42,7 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
     super.initState();
     _speechService.onStatus = _handleSpeechStatus;
     _speechService.onError = _handleSpeechError;
+    _loadAiSetting();
   }
 
   void _showSnack(String message){
@@ -113,6 +119,71 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
       }
     }
 
+    /// Reads the opt-in each time the screen opens, so a switch flipped in Settings
+  /// takes effect on the next new entry
+  Future<void> _loadAiSetting() async{
+    final enabled = await AiSettings.isEnabled();
+    if (mounted){
+      setState(() {
+        _aiEnabled = enabled;
+      });
+    }
+  }
+
+
+  /// Asks the backend for title ideas based o the entry text typed so far.
+  /// Failures never block writing: if the AI is unavailable the user just sees
+  /// a short message and types their own title. A 401 sends them to
+  /// [JournalFeedScreen] same as saving does.
+  Future<void> _suggestTitles() async{
+    final content = _contentController.text.trim();
+    if (content.length < 20){
+      _showSnack("Write a little more first then ask for title ideas");
+      return;
+    }
+    setState(() {
+      _loadingTitles = true;
+      _titleSuggestions = [];
+    });
+
+    try{
+      final titles = await JournalService.suggestTitles(content);
+      if (mounted){
+        setState(() {
+          _titleSuggestions = titles;
+        });
+      }
+    } on AiUnavailableException catch (e){
+      if (mounted) _showSnack(e.message);
+    } on SessionExpiredException {
+      if (mounted){
+        Navigator.of(context).pushAndRemoveUntil(
+            MaterialPageRoute(
+                builder: (_) => const JournalFeedScreen()),
+            (route) => false,
+        );
+        }
+      } catch (_) {
+        if (mounted){
+          _showSnack("Couldn't get title ideas. You can type your own.");
+        }
+    } finally {
+        if (mounted) {
+          setState(() {
+            _loadingTitles = false;
+          });
+        }
+    }
+    }
+
+    void _applyTitle(String title){
+      _titleController.text = title;
+      setState(() {
+        _titleSuggestions = [];
+      });
+    }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -184,6 +255,37 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
                   hintStyle: TextStyle(color: AppTheme.textMuted),
                 ),
               ),
+
+              if (_aiEnabled)
+                Align(
+                  alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                        onPressed: _loadingTitles ? null: _suggestTitles,
+                        icon: _loadingTitles ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ) : const Icon(
+                            Icons.auto_awesome_outlined, size: 18),
+                      label: Text( _loadingTitles ? 'Thinking...' : 'Suggest Titles',
+                        ),
+                        ),
+      ),
+
+              if (_titleSuggestions.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Wrap(
+                    spacing: 8, runSpacing: 8,
+                    children: [
+                      for (final title in _titleSuggestions)
+                        ActionChip(
+                          label: Text(title), onPressed: () => _applyTitle(title),
+                        ),
+                    ],
+
+                  ),
+                ),
 
               const Divider(),
 
