@@ -11,6 +11,15 @@ import 'package:flutter/foundation.dart';
 /// the user to [LoginScreen] rather than showing a generic error.
 class SessionExpiredException implements Exception{}
 
+/// Thrown when the backend can;t give AI suggestions right now: the user's
+/// daily limit is used up (429), or the AI is not configured or is down (503).
+/// [message] is already user friendly, Callers should carry on quietly and let
+/// the user type their own title instead of showing an error.
+class AiUnavailableException implements Exception{
+  final String message;
+  AiUnavailableException(this.message);
+}
+
 /// Handles all HTTP communication with the Spring Boot backend:
 /// authentication (register/login), JWT token storage, and journal
 /// entry CRUD operations.
@@ -126,5 +135,42 @@ Future<void> saveEntry(JournalEntry entry) async{
     throw Exception("Failed to save entry");
   }
 }
+/// Asking the AI for title ideas returns the ideas for [content]. Throws
+/// [SessionExpiredException] on HTTP 401 and [AiUnavailableException] on 429
+/// and 503. The caller is responsible for checking the user's opt-in [AiSettings]
+/// first, this method send the text unconditionally.
+static Future<List<String>> suggestTitles(String content) async{
+    final token = await getToken();
+    final response = await http.post(Uri.parse("$baseUrl/api/ai/titles"),
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $token',
+    },
+    body: jsonEncode({'content': content}),
+  );
 
+    if (response.statusCode == 200){
+      final data = jsonDecode(response.body);
+      return List<String>.from(data['titles']);
+    } else if (response.statusCode == 401){
+      throw SessionExpiredException();
+    }else if (response.statusCode == 503){
+      throw AiUnavailableException(_errorFrom(response.body, 'AI suggestions are unavailable right now'),
+      );
+    }else{
+      throw Exception('Failed to get title suggestions');
+    }
+}
+
+/// Reads {"error": "..."} from a backend  reply, failing back if the body isn't
+/// JSON (for example an error page from the hosting platform).
+static String _errorFrom(String body, String fallback){
+    try {
+      final data = jsonDecode(body);
+      return (data['error'] as String?) ??
+  fallback;
+    } catch(_){
+      return fallback;
+    }
+}
 }
