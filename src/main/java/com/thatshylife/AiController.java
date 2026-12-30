@@ -66,6 +66,9 @@ public class AiController {
         }
 
         String userId = (String) request.getAttribute("userid");
+        if(userId == null){
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Please log in again"));
+        }
         if(!aiRateLimiter.tryAcquire(userId)){
             return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("error",
                     "You've used today's title suggestions. Try again tomorrow"));
