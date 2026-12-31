@@ -155,7 +155,7 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
       }
     } on AiUnavailableException catch (e){
       if (mounted) _showSnack(e.message);
-    } on SessionExpiredException {
+    } /*on SessionExpiredException {
       if (mounted){
         Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
@@ -163,7 +163,7 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
             (route) => false,
         );
         }
-      } catch (_) {
+      }*/ catch (_) {
         if (mounted){
           _showSnack("Couldn't get title ideas. You can type your own.");
         }

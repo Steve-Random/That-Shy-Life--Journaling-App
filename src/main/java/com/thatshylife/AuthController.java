@@ -92,7 +92,4 @@ public class AuthController {
         String token = JwtUtil.generateToken(user.getId());
         return ResponseEntity.ok(Map.of("token", token));
     }
-
-
-
 }

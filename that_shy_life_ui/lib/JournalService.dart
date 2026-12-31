@@ -152,13 +152,12 @@ static Future<List<String>> suggestTitles(String content) async{
     if (response.statusCode == 200){
       final data = jsonDecode(response.body);
       return List<String>.from(data['titles']);
-    } else if (response.statusCode == 401){
-      throw SessionExpiredException();
-    }else if (response.statusCode == 503){
-      throw AiUnavailableException(_errorFrom(response.body, 'AI suggestions are unavailable right now'),
+    } else if (response.statusCode == 429){
+      throw AiUnavailableException(_errorFrom(response.body, "You've used today's title suggestions. Try again tomorrow"),
       );
     }else{
-      throw Exception('Failed to get title suggestions');
+      throw AiUnavailableException(_errorFrom(response.body, 'Title suggestions are not available right now. You can type your own title.'),
+      );
     }
 }
 
