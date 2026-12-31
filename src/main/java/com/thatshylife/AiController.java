@@ -65,7 +65,7 @@ public class AiController {
                     .body(Map.of("error", "Write a little more before asking for title ideas"));
         }
 
-        String userId = (String) request.getAttribute("userid");
+        String userId = (String) request.getAttribute("userId");
         if(userId == null){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Please log in again"));
         }
