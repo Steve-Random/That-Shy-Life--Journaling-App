@@ -29,7 +29,7 @@ import java.util.Map;
 })
 public class AiController {
     // We don't want short texts tha will give poor titles and waste the free daily Ai allowance.
-    private static final int MIN_ENTRY_CHARS = 20;
+    private static final int MIN_ENTRY_CHARS = 100;
 
     @Autowired
     private AiService aiService;
