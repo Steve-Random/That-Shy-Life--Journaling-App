@@ -6,22 +6,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="More Debugging of Ai functionalities">
-      <change afterPath="$PROJECT_DIR$/that_shy_life_ui/android/app/proguard-rules.pro" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/thatshylife/AiController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/thatshylife/AiController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/.last_build_id" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/.last_build_id" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/assets/fonts/MaterialIcons-Regular.otf" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/assets/fonts/MaterialIcons-Regular.otf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/flutter_bootstrap.js" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/flutter_bootstrap.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/flutter_service_worker.js" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/flutter_service_worker.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/build/web/main.dart.js" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/build/web/main.dart.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/JournalFeedScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/JournalFeedScreen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/NewEntryScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/NewEntryScreen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/NotificationService.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/NotificationService.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/SpeechService.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/SpeechService.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/pubspec.yaml" afterDir="false" />
+    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Debugging Mic, Notifications">
+      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/LegalScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/LegalScreen.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -79,61 +65,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.000000000149413" />
-      <entry key="MS500" value="1.0120430960247817" />
-      <entry key="S2" value="1.596410573768404" />
-      <entry key="S5" value="3.2840251121192146" />
-      <entry key="S10" value="6.118090198393122" />
-      <entry key="S30" value="12.707653064851314" />
-      <entry key="S60" value="19.306259419462428" />
-      <entry key="M2" value="34.48819270992498" />
-      <entry key="M5" value="74.42912473987948" />
-      <entry key="M10" value="114.39784616139713" />
-      <entry key="M15" value="138.5027878785778" />
-      <entry key="M30" value="180.83836873174528" />
-      <entry key="H1" value="226.0242949020774" />
-      <entry key="H2" value="267.4889676714702" />
-      <entry key="H4" value="298.30613068239654" />
-      <entry key="D1" value="460.84139898158827" />
-      <entry key="W1" value="2600.808642119731" />
+      <entry key="MS100" value="1.0000226523159836" />
+      <entry key="MS500" value="1.136762854546046" />
+      <entry key="S2" value="2.5068526522227756" />
+      <entry key="S5" value="4.666024924022512" />
+      <entry key="S10" value="7.292415977647857" />
+      <entry key="S30" value="12.918085252274224" />
+      <entry key="S60" value="17.577965265091244" />
+      <entry key="M2" value="28.83219966080477" />
+      <entry key="M5" value="70.27018029953658" />
+      <entry key="M10" value="133.01236874387303" />
+      <entry key="M15" value="182.35214209622808" />
+      <entry key="M30" value="276.88452316736914" />
+      <entry key="H1" value="369.47497172437" />
+      <entry key="H2" value="446.64224780398825" />
+      <entry key="H4" value="501.11448227527836" />
+      <entry key="D1" value="686.5377817397246" />
+      <entry key="W1" value="2828.742904523991" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="3.635039900165244E-95" />
-      <entry key="S5" value="2.078168786257669E-38" />
-      <entry key="S10" value="1.9374015301287114E-19" />
-      <entry key="S30" value="9.071156199976854E-7" />
-      <entry key="S60" value="0.0013485264951489113" />
-      <entry key="M2" value="0.05824689887660872" />
-      <entry key="M5" value="1.1507087922496526" />
-      <entry key="M10" value="4.889709204715986" />
-      <entry key="M15" value="8.929804845269603" />
-      <entry key="M30" value="18.1811558311398" />
-      <entry key="H1" value="27.78595356464134" />
-      <entry key="H2" value="35.48079879888645" />
-      <entry key="H4" value="40.6221875291953" />
-      <entry key="D1" value="75.89581805081224" />
-      <entry key="W1" value="777.6222665884713" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="4.1358797115232055E-137" />
+      <entry key="S10" value="8.642973456604404E-69" />
+      <entry key="S30" value="3.21719332467457E-23" />
+      <entry key="S60" value="8.030946642554026E-12" />
+      <entry key="M2" value="4.494966262601214E-6" />
+      <entry key="M5" value="0.026058348189560786" />
+      <entry key="M10" value="0.735823676066521" />
+      <entry key="M15" value="2.5264019715171235" />
+      <entry key="M30" value="9.670562388431074" />
+      <entry key="H1" value="20.264711559849726" />
+      <entry key="H2" value="30.300580530601934" />
+      <entry key="H4" value="37.53981144826831" />
+      <entry key="D1" value="74.90416662248462" />
+      <entry key="W1" value="776.1625897357189" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.6070974422218289" />
-      <entry key="MS500" value="0.9136170617138396" />
-      <entry key="S2" value="1.532369980544476" />
-      <entry key="S5" value="3.211161893947136" />
-      <entry key="S10" value="6.035686364591609" />
-      <entry key="S30" value="12.639219228077954" />
-      <entry key="S60" value="19.252029641084725" />
-      <entry key="M2" value="34.49425212301048" />
-      <entry key="M5" value="75.52343522871432" />
-      <entry key="M10" value="119.2273792631354" />
-      <entry key="M15" value="147.37327097011837" />
-      <entry key="M30" value="198.96763515814098" />
-      <entry key="H1" value="253.7711599691948" />
-      <entry key="H2" value="302.9443143889207" />
-      <entry key="H4" value="338.9134887703469" />
-      <entry key="D1" value="536.7328108089483" />
-      <entry key="W1" value="3378.4260694553122" />
+      <entry key="MS100" value="0.4352766588194486" />
+      <entry key="MS500" value="0.9299701923306352" />
+      <entry key="S2" value="2.3501635670334733" />
+      <entry key="S5" value="4.554653345459097" />
+      <entry key="S10" value="7.20781847564679" />
+      <entry key="S30" value="12.867954921975098" />
+      <entry key="S60" value="17.544320841252826" />
+      <entry key="M2" value="28.805447519495246" />
+      <entry key="M5" value="70.26483548237708" />
+      <entry key="M10" value="133.70743580190089" />
+      <entry key="M15" value="184.83287684350958" />
+      <entry key="M30" value="286.5070864978247" />
+      <entry key="H1" value="389.6989060961557" />
+      <entry key="H2" value="476.91434402650714" />
+      <entry key="H4" value="538.6370481314347" />
+      <entry key="D1" value="761.4369849683379" />
+      <entry key="W1" value="3604.900575652733" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -736,7 +722,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added documentation to JournalService.dart" />
     <MESSAGE value="Added documentation to LandingScreen.dart, LegalScreen.dart, LoginScreen.dart" />
     <MESSAGE value="Added documentation to main.dart and NewEntryScreen.dart" />
     <MESSAGE value="Added documentation to NotificationService.dart" />
@@ -761,7 +746,8 @@
     <MESSAGE value="Finishing Ai implementation for title ideas" />
     <MESSAGE value="Debugging Ai functionalities" />
     <MESSAGE value="More Debugging of Ai functionalities" />
-    <option name="LAST_COMMIT_MESSAGE" value="More Debugging of Ai functionalities" />
+    <MESSAGE value="Debugging Mic, Notifications" />
+    <option name="LAST_COMMIT_MESSAGE" value="Debugging Mic, Notifications" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

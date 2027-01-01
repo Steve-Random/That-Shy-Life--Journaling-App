@@ -44,20 +44,45 @@ class LegalScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _heading('Privacy Policy'),
-          _sub('Effective Date: June 27, 2026'),
-          _body('That Shy Life operates the That Shy Life journaling app. This Privacy Policy explains how we collect, use, and protect your information.'),
+          _sub('Effective Date: January 1, 2027'),
+          _body('That Shy Life operates the That Shy Life journaling app. '
+              'This Privacy Policy explains what we collect, how we use it and '
+              'who processes it.'),
           _heading2('Information We Collect'),
-          _body('We collect only what is needed to run the app:\n\n• Email address – to identify your account.\n• Password – stored securely and never in plain text.\n• Journal entries – the content and social battery ratings you record.'),
+          _body('We collect only what is needed to run the app:\n\n• '
+              'Email address – to identify your account.\n• Password – stored '
+              'securely, encrypted and never in plain text.\n• Journal titles, '
+              'entries and social battery readings'),
           _heading2('How We Use Your Information'),
-          _body('Your data is used solely to provide the app\'s features. We do not use it for advertising or profiling.'),
+          _body('We use your data to provide the app\'s features. We do not use '
+              'it for advertising or profiling.'),
+          _heading2('Voice Typing'),
+          _body('Voice typing uses your device\'s or browser\'s speech '
+              'recognition service, which may send audio to its provider (such '
+              'as Google) under that provider\'s privacy policy. We do not '
+              'record or store your audio, only the text you save.'),
+          _heading2('AI Title Suggestions'),
+          _body('This optional feature is off by default. If you turn it on and '
+              'tap Suggest Titles, your entry text is sent through our server to '
+              'Clouflare Worker\'s AI to generate titles. Cloudflare states it '
+              'does not use this content to train AI models.'),
+          _heading2('Reminders'),
+          _body('daily reminders are scheduled on your device. You can turn them'
+              ' off in Settings.'),
           _heading2('Analytics'),
-          _body('The app uses Firebase Analytics to collect anonymous usage data (e.g. screen views). This does not identify you personally.'),
+          _body('The app uses Firebase Analytics to collect usage data (e.g. '
+              'screens viewed, device type). This does not identify you personally.'),
           _heading2('Data Sharing'),
-          _body('We do not sell or share your data. We use Firebase/Google for anonymous analytics only.'),
-          _heading2('Data Retention'),
-          _body('Your data is retained while your account is active. Contact us to request deletion.'),
+          _body('We do not sell your data. It is processed by providers that '
+              'help run the app: Render (hosting), Cloudflare (AI suggestions) '
+              'and Google (analytics).'),
+          _heading2('Data Retention and Deletion'),
+          _body('Entries cannot be edited or deleted individually. We keep your '
+              'data while your account is active. To delete your account and its'
+              ' data, email us.'),
           _heading2('Children\'s Privacy'),
-          _body('The app is not directed at children under 13. We do not knowingly collect data from children under 13.'),
+          _body('The app is not directed at children under 13. We do not'
+              ' knowingly collect data from children under 13.'),
           _heading2('Contact'),
           _body('stevenaatoo@gmail.com'),
         ],
@@ -72,18 +97,25 @@ class LegalScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _heading('Terms of Service'),
-          _sub('Effective Date: June 27, 2026'),
+          _sub('Effective Date: January 1, 2027'),
           _body('By using That Shy Life, you agree to these Terms.'),
           _heading2('Eligibility'),
           _body('You must be at least 13 years old to use the app.'),
           _heading2('Your Account'),
-          _body('You are responsible for keeping your credentials secure. Notify us immediately of any unauthorized access.'),
+          _body('You are responsible for keeping your credentials secure. '
+              'Notify us immediately of any unauthorized access.'),
           _heading2('Acceptable Use'),
-          _body('You agree not to use the app for unlawful purposes, attempt to access other users\' data, or reverse engineer the app.'),
+          _body('You agree not to use the app for unlawful purposes, attempt to '
+              'access other users\' data, or reverse engineer the app.'),
           _heading2('Your Content'),
-          _body('You own your journal entries. We only store them to provide the service to you.'),
+          _body('You own your journal entries. We only store them to provide the'
+              ' service to you.'),
+          _heading2('AI Suggestions'),
+          _body('AI title suggestions may be inaccurate or unsuitable. You '
+              'choose whether to use them.'),
           _heading2('Disclaimer'),
-          _body('The app is provided "as is" without warranties. Use it at your own risk.'),
+          _body('The app is provided "as is" without warranties. Use it at your '
+              'own risk.'),
           _heading2('Governing Law'),
           _body('These Terms are governed by the laws of the United States.'),
           _heading2('Contact'),
