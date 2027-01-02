@@ -27,7 +27,9 @@ class SpeechService {
     try {
       _available = await _speech.initialize(
         onStatus: (status) => onStatus?.call(status),
-        onError: (SpeechRecognitionError e) => onError?.call(e.errorMsg),
+        onError: (SpeechRecognitionError e){
+        onError?.call(e.errorMsg);
+}
       );
     } catch (_) {
       _available = false;
@@ -47,8 +49,9 @@ class SpeechService {
   }) async {
     if (!_available) return;
     await _speech.listen(
-      onResult: (SpeechRecognitionResult result) =>
-          onResult(result.recognizedWords, result.finalResult),
+      onResult: (SpeechRecognitionResult result){
+            onResult(result.recognizedWords, result.finalResult);
+      },
       listenOptions: SpeechListenOptions(
         partialResults: true,
         cancelOnError: true,

@@ -150,10 +150,12 @@ class _SocialBatteryScreenState extends State<SocialBatteryScreen>{
                   //Insight card
                   AppWidgets.card(
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
                             width: 12,
                             height: 12,
+                            margin: const EdgeInsets.only(top: 6),
                             decoration: BoxDecoration(
                               color: avgColor,
                               shape: BoxShape.circle,
@@ -165,9 +167,10 @@ class _SocialBatteryScreenState extends State<SocialBatteryScreen>{
                               child: Text(
                                 _insight(entries),
                                 style: TextStyle(
-                                  fontSize: 14,
+                                  fontSize: 16,
+                                  height: 1.5,
+                                  fontWeight: FontWeight.w600,
                                   color: AppTheme.textDark,
-                                  height: 15,
                                 ),
                               ),
                           ),

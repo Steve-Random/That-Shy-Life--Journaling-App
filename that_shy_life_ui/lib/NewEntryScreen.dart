@@ -3,10 +3,10 @@ import 'package:that_shy_life_ui/JournalEntry.dart';
 import 'package:that_shy_life_ui/JournalFeedScreen.dart';
 import 'package:that_shy_life_ui/app_theme.dart';
 
+import 'AiSettings.dart';
 import 'JournalService.dart';
 import 'LoginScreen.dart';
 import 'SpeechService.dart';
-import 'AiSettings.dart';
 
 //For New Entries/New Reflections
 /// Screen for composing a new journal entry with a title, free-text
@@ -26,6 +26,10 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
   bool _isListening = false;
   String _dictationPrefix = "";
   String _dictationSuffix = "";
+  // latest phrase heard, used to detect when the recognizer starts over
+  String _lastWords = "";
+  // Prevents "done" and an error from both scheduling a restart
+  bool _restartPending = false;
   bool _aiEnabled = false;
   bool _loadingTitles = false;
   List<String> _titleSuggestions = [];
@@ -38,106 +42,145 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
   }
 
   @override
- void initState() {
+  void initState() {
     super.initState();
     _speechService.onStatus = _handleSpeechStatus;
     _speechService.onError = _handleSpeechError;
     _loadAiSetting();
   }
 
-  void _showSnack(String message){
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(message)),
-    );
+  void _showSnack(String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
-  void _handleSpeechStatus(String status){
-    if (mounted) return;
-    if(status == 'notListening' || status == 'done'){
-      setState(() => _isListening = false);
+
+  /// Android ends sessions on its own so "done" triggers a restart.
+  void _handleSpeechStatus(String status) {
+    if (!mounted) return;
+    if (status == 'done') _scheduleRestart();
+  }
+
+  /// Silence and busy errors restart quietly. Others turn dictation off.
+  void _handleSpeechError(String message) {
+    if (!mounted || !_isListening) return;
+    const quietErrors = {
+      'error_no_match',
+      'error_speech_timeout',
+      'error_busy',
+    };
+    if (quietErrors.contains(message)) {
+      _scheduleRestart();
+      return;
     }
+    setState(() => _isListening = false);
+    _showSnack('Voice typing hit a problem ($message). You can keep typing.');
   }
 
-  void _handleSpeechError(String message){
-    if (mounted) return;
-      setState(() => _isListening = false);
-
-      const quietErrors = {'error_no_match', 'error_speech_timeout'};
-      if (!quietErrors.contains(message)){
-        _showSnack('Voice typing hit a problem ($message). You can keep typing.');
-    }
-  }
-
-  void _handleDictationResult(String words, bool isFinal){
+  /// Writes the recognized phrase between the text before and after the cursor.
+  void _handleDictationResult(String words, bool isFinal) {
     if (words.isEmpty) return;
+
+    // After a pause some recognizers start a new phrase. A sudden shorter result
+    // means the previous phrase must be kept
+    final newPhrase =
+        words.length < _lastWords.length &&
+        (words.split(' ').first.toLowerCase() !=
+                _lastWords.split(' ').first.toLowerCase() ||
+            words.length < _lastWords.length ~/ 2);
+    if (newPhrase) {
+      _dictationPrefix = '$_dictationPrefix$_lastWords ';
+    }
+    _lastWords = words;
+
     final caret = _dictationPrefix.length + words.length;
     _contentController.value = TextEditingValue(
       text: '$_dictationPrefix$words$_dictationSuffix',
       selection: TextSelection.collapsed(offset: caret),
     );
-
-    if( isFinal && mounted) setState(() => _isListening = false);
   }
 
-  Future<void> _toggleDictation() async{
-    if(_isListening){
+  /// Mic button handler. [_isListening] records that the user wants dictation on,
+  /// even while Android is between two sessions.
+  Future<void> _toggleDictation() async {
+    if (_isListening) {
+      // Cleared before stop() so no restart is triggered.
+      setState(() => _isListening = false);
       await _speechService.stop();
-      if (mounted) setState(() => _isListening = false);
       return;
     }
-
     /* Initializing on first tap so the mic permission prompts when the user
     asks for voice and not when the screen opens*/
     final ready = await _speechService.initialize();
-    if (mounted) return;
-    if(!ready){
-      _showSnack("Voice typing isn't available here. Check the microphone permission",);
+    if (!mounted) return;
+    if (!ready) {
+      _showSnack(
+        "Voice typing isn't available here. Check the microphone permission",
+      );
       return;
     }
+    setState(() => _isListening = true);
+    await _startSession();
+  }
 
-    /* We remember what is before and after the cursor. If the field has never been
-    focused the selection is invalid so dictate at the end. */
+  /// Starts one listening session at the cursor, or at the end if the field
+  /// has never been focused
+  Future<void> _startSession() async {
     final text = _contentController.text;
     final selection = _contentController.selection;
-    final cursor = selection.isValid? selection.start : text.length;
+    final cursor = selection.isValid ? selection.start : text.length;
     final before = text.substring(0, cursor);
     final after = text.substring(cursor);
 
-    _dictationPrefix = (before.isNotEmpty && !before.endsWith("") && !before.endsWith("\n"))?
-        '$before' : before;
-    _dictationSuffix =  (after.isNotEmpty && !after.startsWith("") && !after.startsWith("\n"))?
-    '$after' : before;
+    _dictationPrefix =
+        (before.isNotEmpty && !before.endsWith(" ") && !before.endsWith("\n"))
+        ? '$before '
+        : before;
+    _dictationSuffix =
+        (after.isNotEmpty && !after.startsWith(" ") && !after.startsWith("\n"))
+        ? ' $after'
+        : after;
+    _lastWords = "";
 
-    setState(() => _isListening = true);
     try {
-      await
-    _speechService.startListening(onResult: _handleDictationResult);
-    } catch (_){
-      if(mounted){
+      await _speechService.startListening(onResult: _handleDictationResult);
+    } catch (_) {
+      if (mounted) {
         setState(() => _isListening = false);
         _showSnack("Could not start voice typing. You can keep typing.");
-}
       }
     }
+  }
 
-    /// Reads the opt-in each time the screen opens, so a switch flipped in Settings
+  /// Waits briefly so Android can release the mic, then listens again if the user
+  /// hasn't tapped stop.
+  Future<void> _scheduleRestart() async {
+    if (!_isListening || _restartPending) return;
+    _restartPending = true;
+    await Future.delayed(const Duration(milliseconds: 300));
+    _restartPending = false;
+    if (!mounted || !_isListening) return;
+    await _startSession();
+  }
+
+  /// Reads the opt-in each time the screen opens, so a switch flipped in Settings
   /// takes effect on the next new entry
-  Future<void> _loadAiSetting() async{
+  Future<void> _loadAiSetting() async {
     final enabled = await AiSettings.isEnabled();
-    if (mounted){
+    if (mounted) {
       setState(() {
         _aiEnabled = enabled;
       });
     }
   }
 
-
   /// Asks the backend for title ideas based o the entry text typed so far.
   /// Failures never block writing: if the AI is unavailable the user just sees
   /// a short message and types their own title. A 401 sends them to
   /// [JournalFeedScreen] same as saving does.
-  Future<void> _suggestTitles() async{
+  Future<void> _suggestTitles() async {
     final content = _contentController.text.trim();
-    if (content.length < 20){
+    if (content.length < 100) {
       _showSnack("Write a little more first then ask for title ideas");
       return;
     }
@@ -146,14 +189,14 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
       _titleSuggestions = [];
     });
 
-    try{
+    try {
       final titles = await JournalService.suggestTitles(content);
-      if (mounted){
+      if (mounted) {
         setState(() {
           _titleSuggestions = titles;
         });
       }
-    } on AiUnavailableException catch (e){
+    } on AiUnavailableException catch (e) {
       if (mounted) _showSnack(e.message);
     } /*on SessionExpiredException {
       if (mounted){
@@ -164,25 +207,24 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
         );
         }
       }*/ catch (_) {
-        if (mounted){
-          _showSnack("Couldn't get title ideas. You can type your own.");
-        }
+      if (mounted) {
+        _showSnack("Couldn't get title ideas. You can type your own.");
+      }
     } finally {
-        if (mounted) {
-          setState(() {
-            _loadingTitles = false;
-          });
-        }
+      if (mounted) {
+        setState(() {
+          _loadingTitles = false;
+        });
+      }
     }
-    }
+  }
 
-    void _applyTitle(String title){
-      _titleController.text = title;
-      setState(() {
-        _titleSuggestions = [];
-      });
-    }
-
+  void _applyTitle(String title) {
+    _titleController.text = title;
+    setState(() {
+      _titleSuggestions = [];
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +234,6 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
         title: const Text('New Reflection'),
         actions: [
           TextButton(
-
             //TODO: Fix "Note" below .
             /// Validates that title and content are non-empty, then saves the
             /// entry and pops back to [JournalFeedScreen] with 'true' (signals
@@ -259,31 +300,34 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
               if (_aiEnabled)
                 Align(
                   alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                        onPressed: _loadingTitles ? null: _suggestTitles,
-                        icon: _loadingTitles ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ) : const Icon(
-                            Icons.auto_awesome_outlined, size: 18),
-                      label: Text( _loadingTitles ? 'Thinking...' : 'Suggest Titles',
-                        ),
-                        ),
-      ),
+                  child: TextButton.icon(
+                    onPressed: _loadingTitles ? null : _suggestTitles,
+                    icon: _loadingTitles
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.auto_awesome_outlined, size: 18),
+                    label: Text(
+                      _loadingTitles ? 'Thinking...' : 'Suggest Titles',
+                    ),
+                  ),
+                ),
 
               if (_titleSuggestions.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Wrap(
-                    spacing: 8, runSpacing: 8,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
                       for (final title in _titleSuggestions)
                         ActionChip(
-                          label: Text(title), onPressed: () => _applyTitle(title),
+                          label: Text(title),
+                          onPressed: () => _applyTitle(title),
                         ),
                     ],
-
                   ),
                 ),
 
@@ -392,19 +436,21 @@ class _NewEntryScreenState extends State<NewEntryScreen> {
               const SizedBox(height: 8),
 
               Row(
-                mainAxisAlignment:
-                MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  if(_isListening) Text(
-                    "Listening...",
-                    style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
-                  ),
+                  if (_isListening)
+                    Text(
+                      "Listening...",
+                      style: TextStyle(fontSize: 13, color: AppTheme.textMuted),
+                    ),
 
                   const SizedBox(width: 8),
                   IconButton.filled(
-                      onPressed: _toggleDictation,
-                      tooltip: _isListening? 'Stop dictation':'Dictate',
-                      icon: Icon( _isListening ? Icons.stop_rounded:Icons.mic_rounded,),
+                    onPressed: _toggleDictation,
+                    tooltip: _isListening ? 'Stop dictation' : 'Dictate',
+                    icon: Icon(
+                      _isListening ? Icons.stop_rounded : Icons.mic_rounded,
+                    ),
                   ),
                 ],
               ),

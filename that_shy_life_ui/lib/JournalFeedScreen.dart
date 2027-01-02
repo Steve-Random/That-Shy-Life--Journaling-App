@@ -228,7 +228,7 @@ Widget _buildJournalCard(BuildContext context, JournalEntry entry) {
                   ),
                 ],
               ),
-              const SizedBox(width: 12),
+              const SizedBox(height: 12),
               Text(
                 entry.content ?? "No content recorded",
                 style: TextStyle(
@@ -236,6 +236,8 @@ Widget _buildJournalCard(BuildContext context, JournalEntry entry) {
                   height: 1.5,
                   color: AppTheme.textDark,
                 ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
