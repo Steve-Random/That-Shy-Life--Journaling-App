@@ -55,9 +55,30 @@ class JournalService {
     return token;
   }
 
+  /// Clears both the in-memory and the stored token
   static Future<void> deleteToken() async {
+    _cachedToken = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove('jwt_token');
+  }
+
+  /// Permanently deletes the signed-in account and all its entries. Returns false
+  /// if the server couldn't delete it and throws [SessionExpiredException] on
+  /// Http 401.
+  static Future<bool> deleteAccount() async{
+    final token = await getToken();
+    final response = await http.delete(
+      Uri.parse('$baseUrl/api/auth/account'),
+      headers: {'Authorization': 'Bearer $token'},
+    );
+    if(response.statusCode == 204){
+      await deleteToken();
+      return true;
+    }
+    if(response.statusCode == 401){
+      throw SessionExpiredException();
+    }
+    return false;
   }
 
   //Authentication

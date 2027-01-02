@@ -34,8 +34,6 @@ public class DatabaseManager {
         this.dbPassword = dbPassword;
     }
 
-    //   ] for testing
-
     /**
      * Creates the {@code users}and {@code entries} tables on startup if
      * they don't already exist.
@@ -131,6 +129,39 @@ public class DatabaseManager {
             System.out.println("Find user failed" + e.getMessage());
         }
         return null;
+    }
+
+    /**
+     * Permanently deletes a user and all their entries in one transaction. Entries go first because they reference the
+     * user row.
+     * @return true only if the account was deleted.
+     */
+    public boolean deleteAccount(String userId){
+        try (Connection conn = connect()){
+            if (conn == null) return false;
+            conn.setAutoCommit(false);
+
+            try (PreparedStatement entries = conn.prepareStatement(
+                    "DELETE FROM entries WHERE userId = ?");
+                 PreparedStatement user = conn.prepareStatement(
+                         "DELETE FROM users WHERE id = ?")) {
+
+                entries.setString(1, userId);
+                entries.executeUpdate();
+
+                user.setString(1, userId);
+                int deleted = user.executeUpdate();
+
+                conn.commit();
+                return deleted == 1;
+            }catch(SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+            } catch (SQLException e){
+                System.out.println("Delete account failed:" + e.getMessage());
+                return false;
+        }
     }
 
     //Entries.....

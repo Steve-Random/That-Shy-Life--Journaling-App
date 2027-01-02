@@ -6,9 +6,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Modified LegalScreen.dart">
+    <list default="true" id="0496a99e-30a0-4283-a0f8-fdd6d2f94bb0" name="Changes" comment="Modifying SocialBatteryScreen.dart">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/thatshylife/AccountController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/SocialBatteryScreen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/SocialBatteryScreen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/thatshylife/DatabaseManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/thatshylife/DatabaseManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/that_shy_life_ui/lib/JournalService.dart" beforeDir="false" afterPath="$PROJECT_DIR$/that_shy_life_ui/lib/JournalService.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,8 +24,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="JUnit5 Test Class" />
-        <option value="Class" />
         <option value="Dart File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -66,61 +68,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.016442454496326E-90" />
-      <entry key="MS500" value="1.0032670735027402E-18" />
-      <entry key="S2" value="3.1650301576954154E-5" />
-      <entry key="S5" value="0.016238853431201426" />
-      <entry key="S10" value="0.15377098511663703" />
-      <entry key="S30" value="1.181365052151166" />
-      <entry key="S60" value="2.4532806799244167" />
-      <entry key="M2" value="3.749569871985364" />
-      <entry key="M5" value="4.942886108007873" />
-      <entry key="M10" value="5.440533832319491" />
-      <entry key="M15" value="5.619745566060225" />
-      <entry key="M30" value="5.806127722687691" />
-      <entry key="H1" value="5.931134888888606" />
-      <entry key="H2" value="9.923806566551187" />
-      <entry key="H4" value="53.40306359849823" />
-      <entry key="D1" value="471.5400906405204" />
-      <entry key="W1" value="2683.602220246446" />
+      <entry key="MS100" value="1.0002863366575274" />
+      <entry key="MS500" value="1.1956034042723744" />
+      <entry key="S2" value="1.7139395067982077" />
+      <entry key="S5" value="2.5958997419069427" />
+      <entry key="S10" value="3.9985951987275805" />
+      <entry key="S30" value="7.342892968428794" />
+      <entry key="S60" value="12.470215114578696" />
+      <entry key="M2" value="23.171987026321005" />
+      <entry key="M5" value="43.2440850241913" />
+      <entry key="M10" value="61.78953008687782" />
+      <entry key="M15" value="73.55862108713379" />
+      <entry key="M30" value="91.8569066221822" />
+      <entry key="H1" value="105.68196905912805" />
+      <entry key="H2" value="119.82792348165584" />
+      <entry key="H4" value="152.38878972009323" />
+      <entry key="D1" value="556.6963863615276" />
+      <entry key="W1" value="2786.411215840779" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000003208669221" />
-      <entry key="S2" value="1.0270098438962527" />
-      <entry key="S5" value="1.3248136587949326" />
-      <entry key="S10" value="1.793113457324556" />
-      <entry key="S30" value="2.847790288170608" />
-      <entry key="S60" value="4.20065675635421" />
-      <entry key="M2" value="5.824992306058289" />
-      <entry key="M5" value="7.465219196690986" />
-      <entry key="M10" value="8.179534807627336" />
-      <entry key="M15" value="8.440455447185053" />
-      <entry key="M30" value="8.713738367490482" />
-      <entry key="H1" value="8.856860381853382" />
-      <entry key="H2" value="9.20316320678811" />
-      <entry key="H4" value="12.582310006684724" />
-      <entry key="D1" value="60.1668194940021" />
-      <entry key="W1" value="743.5990575455731" />
+      <entry key="MS100" value="9.025373625665964E-28" />
+      <entry key="MS500" value="3.900255320014656E-6" />
+      <entry key="S2" value="0.044441289453792915" />
+      <entry key="S5" value="0.2923281600185792" />
+      <entry key="S10" value="0.6040230156862508" />
+      <entry key="S30" value="1.3502418901697657" />
+      <entry key="S60" value="2.296110510870816" />
+      <entry key="M2" value="3.9925726249410403" />
+      <entry key="M5" value="8.830836876457877" />
+      <entry key="M10" value="15.974478341914358" />
+      <entry key="M15" value="21.1101040104626" />
+      <entry key="M30" value="29.345096795746166" />
+      <entry key="H1" value="35.40777988164807" />
+      <entry key="H2" value="40.013634644488434" />
+      <entry key="H4" value="45.380695488761376" />
+      <entry key="D1" value="93.51093947870913" />
+      <entry key="W1" value="768.1976388469845" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="6.702529704339149E-18" />
-      <entry key="MS500" value="3.6749743508549383E-4" />
-      <entry key="S2" value="0.14761288814665158" />
-      <entry key="S5" value="0.6645519644585373" />
-      <entry key="S10" value="1.423577185547944" />
-      <entry key="S30" value="3.726246572256877" />
-      <entry key="S60" value="6.439109327147195" />
-      <entry key="M2" value="9.433213524808824" />
-      <entry key="M5" value="12.338587786120492" />
-      <entry key="M10" value="13.58255294267391" />
-      <entry key="M15" value="14.034524601797926" />
-      <entry key="M30" value="14.506680537949908" />
-      <entry key="H1" value="14.781309658165014" />
-      <entry key="H2" value="19.123352934402565" />
-      <entry key="H4" value="65.98205734895748" />
-      <entry key="D1" value="531.7032707634188" />
-      <entry key="W1" value="3427.1965860235814" />
+      <entry key="MS100" value="0.004073839003130998" />
+      <entry key="MS500" value="0.4028521402999855" />
+      <entry key="S2" value="1.3480468604035059" />
+      <entry key="S5" value="2.6218661225110362" />
+      <entry key="S10" value="4.399142352356105" />
+      <entry key="S30" value="8.55023717287471" />
+      <entry key="S60" value="14.636670846454853" />
+      <entry key="M2" value="27.050302096053194" />
+      <entry key="M5" value="51.98026139307827" />
+      <entry key="M10" value="77.67859942802377" />
+      <entry key="M15" value="94.59239605027693" />
+      <entry key="M30" value="121.14769732135503" />
+      <entry key="H1" value="141.05651797923707" />
+      <entry key="H2" value="159.82268523639024" />
+      <entry key="H4" value="197.7585672984601" />
+      <entry key="D1" value="650.2025599135018" />
+      <entry key="W1" value="3554.6040333952506" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -723,7 +725,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Added documentation to main.dart and NewEntryScreen.dart" />
     <MESSAGE value="Added documentation to NotificationService.dart" />
     <MESSAGE value="Added documentation to OnboardingScreen.dart, RegisterScreen.dart" />
     <MESSAGE value="Added documentation to SettingsScreen.dart, SocialBatteryScreen.dart, ThatShyLifeApp.dart" />
@@ -748,7 +749,8 @@
     <MESSAGE value="More Debugging of Ai functionalities" />
     <MESSAGE value="Debugging Mic, Notifications" />
     <MESSAGE value="Modified LegalScreen.dart" />
-    <option name="LAST_COMMIT_MESSAGE" value="Modified LegalScreen.dart" />
+    <MESSAGE value="Modifying SocialBatteryScreen.dart" />
+    <option name="LAST_COMMIT_MESSAGE" value="Modifying SocialBatteryScreen.dart" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
